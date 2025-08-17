@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심리 카드 선택</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background: #2c3e50; color: #fff; }
+  h1 { margin-bottom: 30px; }
+  #cards { display: flex; flex-wrap: wrap; justify-content: center; }
+  .card { width: 80px; height: 120px; border-radius: 10px; margin: 8px; 
+          background-color: white; color: black; font-size: 24px; line-height: 120px;
+          text-align: center; cursor: pointer; transition: transform 0.2s; user-select: none; }
+  .card:hover { transform: scale(1.1); }
+  #result { margin-top: 40px; font-size: 28px; color: #f1c40f; }
+</style>
+</head>
+<body>
+
+<h1>원하는 카드를 선택하세요!</h1>
+<div id="cards"></div>
+<div id="result"></div>
+
+<script>
+const suits = ["♥", "♠", "♦", "♣"];
+const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const cardsDiv = document.getElementById("cards");
+const resultDiv = document.getElementById("result");
+
+// 카드 생성
+for (let suit of suits){
+  for (let rank of ranks){
+    const card = document.createElement("div");
+    card.className = "card";
+    card.textContent = rank + suit;
+    card.onclick = () => selectCard(card);
+    cardsDiv.appendChild(card);
+  }
+}
+
+function selectCard(card){
+  document.querySelectorAll(".card").forEach(c => c.style.transform = "scale(1)");
+  card.style.transform = "scale(1.2)";
+  setTimeout(() => {
+    resultDiv.textContent = "당신이 선택한 카드는… A♥!";
+    document.querySelectorAll(".card").forEach(c => c.onclick = null);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
